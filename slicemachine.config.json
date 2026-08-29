@@ -1,7 +1,9 @@
 {
-  "repositoryName": "fizzi",
+  "repositoryName": "xtreme",
   "adapter": "@slicemachine/adapter-next",
-  "libraries": ["./src/slices"],
+  "libraries": [
+    "./src/slices"
+  ],
   "localSliceSimulatorURL": "http://localhost:3000/slice-simulator",
   "apiEndpoint": ""
 }

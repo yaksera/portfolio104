@@ -25,7 +25,7 @@ const AlternatingText = ({ slice }: AlternatingTextProps): JSX.Element => {
     <Bounded
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="alternating-text-container relative bg-yellow-300 text-sky-950"
+      className="alternating-text-container relative bg-xtreme-blue text-xtreme-paper"
     >
       <div>
         <div className="relative z-[100] grid">
@@ -42,13 +42,13 @@ const AlternatingText = ({ slice }: AlternatingTextProps): JSX.Element => {
                 className={clsx(
                   index % 2 === 0 ? "col-start-1" : "md:col-start-2",
 
-                  "rounded-lg p-4 backdrop-blur-lg max-md:bg-white/30",
+                  "rounded-lg p-4 backdrop-blur-lg max-md:bg-xtreme-ink/50",
                 )}
               >
-                <h2 className="text-balance text-6xl font-bold">
+                <h2 className="text-balance text-6xl font-black uppercase text-xtreme-yellow">
                   <PrismicText field={item.heading} />
                 </h2>
-                <div className="mt-4 text-xl">
+                <div className="mt-4 max-w-lg text-xl text-xtreme-paper/90">
                   <PrismicRichText field={item.body} />
                 </div>
               </div>

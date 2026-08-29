@@ -5,42 +5,40 @@ import * as THREE from "three";
 
 useGLTF.preload("/Soda-can.gltf");
 
-const flavorTextures = {
-  lemonLime: "/labels/lemon-lime.png",
-  grape: "/labels/grape.png",
-  blackCherry: "/labels/cherry.png",
-  strawberryLemonade: "/labels/strawberry.png",
-  watermelon: "/labels/watermelon.png",
+/**
+ * Xtreme ships a single product: Classic. The texture map is kept as a lookup so
+ * a second variant only needs a new PNG in `/public/labels` and one more entry.
+ */
+const labelTextures = {
+  classic: "/labels/classic.png",
 };
 
+export type CanVariant = keyof typeof labelTextures;
+
 const metalMaterial = new THREE.MeshStandardMaterial({
-  roughness: 0.3,
-  metalness: 1,
-  color: "#bbbbbb",
+  roughness: 0.34,
+  metalness: 0.9,
+  color: "#dfe5f6",
 });
 
 export type SodaCanProps = {
-  flavor?: keyof typeof flavorTextures;
+  variant?: CanVariant;
   scale?: number;
 };
 
 export function SodaCan({
-  flavor = "blackCherry",
+  variant = "classic",
   scale = 2,
   ...props
 }: SodaCanProps) {
   const { nodes } = useGLTF("/Soda-can.gltf");
 
-  const labels = useTexture(flavorTextures);
+  const labels = useTexture(labelTextures);
 
   // Fixes upside down labels
-  labels.strawberryLemonade.flipY = false;
-  labels.blackCherry.flipY = false;
-  labels.watermelon.flipY = false;
-  labels.grape.flipY = false;
-  labels.lemonLime.flipY = false;
+  labels.classic.flipY = false;
 
-  const label = labels[flavor];
+  const label = labels[variant];
 
   return (
     <group {...props} dispose={null} scale={scale} rotation={[0, -Math.PI, 0]}>

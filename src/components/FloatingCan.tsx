@@ -7,7 +7,7 @@ import { SodaCan, SodaCanProps } from "@/components/SodaCan";
 import { Group } from "three";
 
 type FloatingCanProps = {
-  flavor?: SodaCanProps["flavor"];
+  variant?: SodaCanProps["variant"];
   floatSpeed?: number;
   rotationIntensity?: number;
   floatIntensity?: number;
@@ -18,7 +18,7 @@ type FloatingCanProps = {
 const FloatingCan = forwardRef<Group, FloatingCanProps>(
   (
     {
-      flavor = "blackCherry",
+      variant = "classic",
       floatSpeed = 1.5,
       rotationIntensity = 1,
       floatIntensity = 1,
@@ -37,7 +37,7 @@ const FloatingCan = forwardRef<Group, FloatingCanProps>(
           floatingRange={floatingRange}
         >
           {children}
-          <SodaCan flavor={flavor} />
+          <SodaCan variant={variant} />
         </Float>
       </group>
     );

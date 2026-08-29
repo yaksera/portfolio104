@@ -1,9 +1,8 @@
 {
-  "name": "fizzi",
+  "name": "xtreme-energy-landing",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
-  "author": "Prismic <contact@prismic.io> (https://prismic.io)",
   "scripts": {
     "dev": "concurrently \"npm:next:dev\" \"npm:slicemachine\" --names \"next,slicemachine\" --prefix-colors blue,magenta",
     "next:dev": "next dev",
@@ -23,6 +22,7 @@
     "@react-three/fiber": "^8.17.6",
     "@types/three": "^0.167.2",
     "clsx": "^2.1.1",
+    "draco3d": "^1.5.7",
     "gsap": "^3.12.5",
     "next": "^14.2.4",
     "react": "^18.3.1",
